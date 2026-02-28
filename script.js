@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let clickCount = 0;
     
     // 按钮点击事件
-    clickBtn.addEventListener('click', function() {
+    clickBtn.addEventListener('click', function(event) {
         clickCount++;
         
         // 创建点击效果
@@ -64,10 +64,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // 添加鼠标跟随效果
-    document.addEventListener('mousemove', function(e) {
-        createMouseTrail(e);
-    });
+    // 添加鼠标跟随效果（仅桌面端）
+    if (!('ontouchstart' in window)) {
+        document.addEventListener('mousemove', function(e) {
+            createMouseTrail(e);
+        });
+    }
 });
 
 // 显示消息函数
@@ -89,11 +91,14 @@ function showMessage(text) {
         transform: translate(-50%, -50%);
         background: linear-gradient(135deg, #667eea, #764ba2);
         color: white;
-        padding: 1rem 2rem;
+        padding: 0.8rem 1.5rem;
         border-radius: 50px;
-        font-size: 1.2rem;
+        font-size: 1rem;
         font-weight: bold;
         z-index: 10000;
+        max-width: 90vw;
+        text-align: center;
+        white-space: nowrap;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         animation: messagePopup 2s ease-out forwards;
     `;
